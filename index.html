@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>听力音频制作工具</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>听力音频制作工具</h1>
+
+        <div class="editor-container">
+            <!-- 置顶工具栏 -->
+            <div class="toolbar-sticky">
+                <!-- 第1行：播放与编辑操作 -->
+                <div class="toolbar">
+                    <button id="playBtn" title="播放"><i class="fas fa-play"></i> 播放</button>
+                    <button id="stopBtn" title="停止"><i class="fas fa-stop"></i> 停止</button>
+                    <div class="toolbar-sep"></div>
+                    <div class="toolbar-group">
+                        <button id="setRepeatBtn" title="朗读次数"><i class="fas fa-repeat"></i> 朗读次数</button>
+                        <input type="number" id="repeatInput" value="2" min="1" max="10" title="朗读次数">
+                    </div>
+                    <div class="toolbar-group">
+                        <button id="addPauseBtn" title="停顿"><i class="fas fa-hourglass"></i> 停顿</button>
+                        <input type="number" id="pauseInput" value="3" min="0.5" max="10" step="0.5" title="停顿秒数">
+                        <span class="vc-label">秒</span>
+                    </div>
+                    <button id="addDingBtn" title="叮咚声"><i class="fas fa-bell"></i> 叮咚声</button>
+                    <button id="clearBtn" title="清除"><i class="fas fa-trash"></i> 清除</button>
+                    <div class="toolbar-sep"></div>
+                    <button id="exportMp3Btn" title="导出MP3" style="display:none;"><i class="fas fa-file-audio"></i> 导出MP3</button>
+                </div>
+
+                <!-- 第2行：语音设置 + 应用 -->
+                <div class="toolbar toolbar-voice">
+                    <div class="lang-tabs">
+                        <div class="lang-tab active" data-lang="zh">中文</div>
+                        <div class="lang-tab" data-lang="en">英文</div>
+                    </div>
+
+                    <div class="vc-panel active" id="zhVoicePanel">
+                        <select id="zhGender" title="中文性别">
+                            <option value="female" selected>女声</option>
+                            <option value="male">男声</option>
+                        </select>
+                        <select id="zhVoiceSelect" title="中文朗读人"></select>
+                    </div>
+
+                    <div class="vc-panel" id="enVoicePanel">
+                        <select id="enAccent" title="英文口音">
+                            <option value="us" selected>美音</option>
+                            <option value="gb">英音</option>
+                        </select>
+                        <select id="enGender" title="英文性别">
+                            <option value="female" selected>女声</option>
+                            <option value="male">男声</option>
+                        </select>
+                        <select id="enVoiceSelect" title="英文朗读人"></select>
+                    </div>
+
+                    <div class="toolbar-sep"></div>
+
+                    <span class="vc-label"><i class="fas fa-tachometer-alt"></i> 速度</span>
+                    <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="0.8">
+                    <span id="speedValue">0.8x</span>
+
+                    <div class="toolbar-sep"></div>
+
+                    <button id="applySettingsBtn" title="应用"><i class="fas fa-check-circle"></i> 应用</button>
+                </div>
+            </div>
+
+            <!-- 编辑区 -->
+            <div class="text-container">
+                <div id="textEditor" contenteditable="true" placeholder="在此处粘贴听力文本...">一、听录音，选出你所所听到的单词或短语。
+1. Where are you from?
+2. What's your name?
+3. It has a long body and small ears.
+二、听对话，选出最佳答案。
+1. Where are you from, Amy?
+I'm from the UK.
+2. What's your name?
+My name's Mike Black.
+三、听短文，回答问题。
+Hi，I'm Jim. This is my new pen pal Tom. He's from New Zealand. He lives on a farm. He's 13 years old. I'm 12 years old. He's one year older than me. But I'm taller than him. I'm 1.66 metres. He's 1.63 metres. He has many hobbies. He likes singing and reading stories. He likes doing sports, too. He wants to be a coach in the future.</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>使用说明</h2>
+            <ol>
+                <li><strong>准备文本：</strong>将听力文本粘贴到编辑区域</li>
+                <li><strong>设置语音：</strong>在第二行工具栏切换「中文/英文」标签，选择性别、朗读人、口音和语速，然后选中文本点击「应用」</li>
+                <li><strong>朗读次数：</strong>选中文本后点击「朗读次数」按钮设置重复遍数</li>
+                <li><strong>插入停顿：</strong>将光标定位到需要停顿的位置，点击「停顿」按钮</li>
+                <li><strong>插入叮咚声：</strong>将光标定位到每题前面，点击「叮咚声」按钮，播放和导出时会在该位置插入提示音</li>
+                <li><strong>播放预览：</strong>点击「播放」预听整体效果，「停止」中断播放</li>
+                <li><strong>清除设置：</strong>选中文本后点击「清除」移除该段文本的语音设置</li>
+                <li><strong>导出MP3：</strong>点击「导出MP3」一键生成音频文件</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
